@@ -60,23 +60,32 @@ export function SiteNav() {
   }, [open])
 
   // Hover-to-open for mouse users; a short close delay lets the cursor cross the gap to the dropdown
-  const closeTimer = useRef<number | undefined>(undefined)
-  const handlePointerEnter = (e: React.PointerEvent) => {
-    if (e.pointerType !== 'mouse') return
-    window.clearTimeout(closeTimer.current)
+const closeTimer = useRef<number | undefined>(undefined)
+// After an explicit click on Close, hover must not reopen the menu
+// until the pointer has left the menu area and come back.
+const hoverSuppressed = useRef(false)
+const handlePointerEnter = (e: React.PointerEvent) => {
+  if (e.pointerType !== 'mouse' || hoverSuppressed.current) return
+  window.clearTimeout(closeTimer.current)
+  setOpen(true)
+}
+const handlePointerLeave = (e: React.PointerEvent) => {
+  if (e.pointerType !== 'mouse') return
+  hoverSuppressed.current = false
+  closeTimer.current = window.setTimeout(() => setOpen(false), 220)
+}
+useEffect(() => () => window.clearTimeout(closeTimer.current), [])
+
+const handleMenuClick = () => {
+  // The button says "Close" while open, so a click must close the menu
+  window.clearTimeout(closeTimer.current)
+  if (open) {
+    hoverSuppressed.current = true
+    setOpen(false)
+  } else {
     setOpen(true)
   }
-  const handlePointerLeave = (e: React.PointerEvent) => {
-    if (e.pointerType !== 'mouse') return
-    closeTimer.current = window.setTimeout(() => setOpen(false), 220)
-  }
-  useEffect(() => () => window.clearTimeout(closeTimer.current), [])
-
-  const handleMenuClick = () => {
-    // With a mouse the menu is already open from hover, so a click should not toggle it shut
-    if (window.matchMedia('(hover: hover)').matches) setOpen(true)
-    else setOpen((v) => !v)
-  }
+}
 
   const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
     e.preventDefault()

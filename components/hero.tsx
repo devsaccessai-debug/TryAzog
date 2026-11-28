@@ -104,7 +104,7 @@ function ConsoleMock() {
         <span className="mx-auto truncate rounded-md border border-foreground/[0.07] bg-white px-3 py-1 text-[11px] font-semibold text-muted-foreground">
           Agent Console · sample workspace
         </span>
-        <span className="hidden items-center gap-1.5 text-[11px] font-bold text-emerald-600 sm:flex">
+        <span className="hidden items-center gap-1.5 text-[11px] font-bold text-emerald-700 sm:flex">
           <span className="size-1.5 rounded-full bg-emerald-500" />
           Operational
         </span>
@@ -120,9 +120,8 @@ function ConsoleMock() {
           {sidebarItems.map(({ icon: Icon, label, active }) => (
             <span
               key={label}
-              className={`mb-0.5 flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-[13px] font-semibold ${
-                active ? 'bg-primary/10 text-primary' : 'text-muted-foreground'
-              }`}
+              className={`mb-0.5 flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-[13px] font-semibold ${active ? 'bg-primary/10 text-blue-deep' : 'text-muted-foreground'
+                }`}
             >
               <Icon className="size-4" strokeWidth={2} aria-hidden="true" />
               {label}
@@ -139,7 +138,7 @@ function ConsoleMock() {
                 Lead qualification
               </p>
             </div>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-primary/10 px-2.5 py-1 text-[11px] font-bold text-primary">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-primary/10 px-2.5 py-1 text-[11px] font-bold text-blue-deep">
               <span className="pulse-dot size-1.5 rounded-full bg-primary" />
               Live run
             </span>
@@ -160,29 +159,26 @@ function ConsoleMock() {
                     </span>
                   )}
                   <span
-                    className={`relative z-10 flex size-9 shrink-0 items-center justify-center rounded-xl border transition-colors duration-500 ${
-                      done
-                        ? 'border-primary bg-primary text-white'
-                        : running
-                          ? 'border-primary/40 bg-primary/10 text-primary'
-                          : 'border-foreground/10 bg-white text-muted-foreground'
-                    }`}
+                    className={`relative z-10 flex size-9 shrink-0 items-center justify-center rounded-xl border transition-colors duration-500 ${done
+                      ? 'border-primary bg-primary text-white'
+                      : running
+                        ? 'border-primary/40 bg-primary/10 text-primary'
+                        : 'border-foreground/10 bg-white text-muted-foreground'
+                      }`}
                   >
                     <Icon className="size-4" strokeWidth={2} aria-hidden="true" />
                   </span>
                   <div
-                    className={`flex min-w-0 flex-1 items-center justify-between gap-3 rounded-xl border px-3.5 py-2.5 transition-all duration-500 ${
-                      running ? 'border-primary/30 bg-primary/[0.04] shadow-[0_8px_24px_-14px_rgba(22,103,242,0.6)]' : 'border-foreground/[0.07] bg-white'
-                    }`}
+                    className={`flex min-w-0 flex-1 items-center justify-between gap-3 rounded-xl border px-3.5 py-2.5 transition-all duration-500 ${running ? 'border-primary/30 bg-primary/[0.04] shadow-[0_8px_24px_-14px_rgba(22,103,242,0.6)]' : 'border-foreground/[0.07] bg-white'
+                      }`}
                   >
                     <div className="min-w-0">
                       <p className="truncate text-[13px] font-bold text-foreground">{title}</p>
                       <p className="truncate text-[11px] text-muted-foreground">{meta}</p>
                     </div>
                     <span
-                      className={`flex shrink-0 items-center gap-1 text-[11px] font-bold ${
-                        done ? 'text-emerald-600' : running ? 'text-primary' : 'text-muted-foreground/60'
-                      }`}
+                      className={`flex shrink-0 items-center gap-1 text-[11px] font-bold ${done ? 'text-emerald-700' : running ? 'text-primary' : 'text-muted-foreground'
+                        }`}
                     >
                       {done ? (
                         <>
@@ -209,7 +205,7 @@ function ConsoleMock() {
             <p className="text-[11px] font-bold text-muted-foreground">Enquiries handled</p>
             <div className="mt-1 flex items-end justify-between">
               <p className="text-2xl font-extrabold tracking-tight text-foreground">1,284</p>
-              <span className="rounded-md bg-emerald-50 px-1.5 py-0.5 text-[10px] font-bold text-emerald-600">+18%</span>
+              <span className="rounded-md bg-emerald-50 px-1.5 py-0.5 text-[10px] font-bold text-emerald-700">+18%</span>
             </div>
             <svg viewBox="0 0 240 70" fill="none" className="mt-3 w-full" aria-hidden="true">
               <defs>
@@ -409,7 +405,8 @@ export function Hero() {
         <h1 className="font-sans text-[clamp(2.4rem,12vw,3.3rem)] font-extrabold leading-[1.02] headline-tight sm:text-7xl lg:text-[6.25rem]">
           <span data-hero-line className="block text-[#5f80b8]">Dream It.</span>
           <span data-hero-line className="block text-foreground">
-            We Will <RotatingWord /> It.
+            We Will <br className="sm:hidden" />
+            <RotatingWord /> It.
           </span>
         </h1>
 

@@ -58,7 +58,7 @@ export function PrivacyPolicy() {
       <div className="mx-auto max-w-7xl">
         <Reveal>
           <div className="text-center mb-12">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-cyan-brand/10 border border-cyan-brand/20 px-3.5 py-1 text-[10px] font-bold text-cyan-brand uppercase tracking-wider mb-4 w-fit select-none">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-cyan-brand/10 border border-cyan-brand/20 px-3.5 py-1 text-[10px] font-bold text-blue-deep uppercase tracking-wider mb-4 w-fit select-none">
               Legal Document
             </span>
             <h1 className="font-sans text-4xl font-extrabold headline-tight text-foreground md:text-6xl mb-4">
@@ -72,7 +72,7 @@ export function PrivacyPolicy() {
           <div className="grid gap-8 lg:grid-cols-[280px_1fr] items-start">
             {/* Sticky Table of Contents Sidebar */}
             <aside className="sticky top-28 hidden lg:block rounded-2xl border border-foreground/10 bg-white p-5 glass-panel">
-              <div className="flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-wider text-cyan-brand mb-4 pb-3 border-b border-foreground/10">
+              <div className="flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-wider text-blue-deep mb-4 pb-3 border-b border-foreground/10">
                 <List className="size-4" /> Table of Contents
               </div>
               <nav className="flex flex-col gap-1 text-xs">
@@ -80,11 +80,10 @@ export function PrivacyPolicy() {
                   <button
                     key={item.id}
                     onClick={() => scrollToSection(item.id)}
-                    className={`flex items-center justify-between rounded-lg px-3 py-2 text-left font-medium transition-all ${
-                      activeId === item.id
-                        ? 'bg-cyan-brand/15 text-cyan-brand font-bold border border-cyan-brand/30'
-                        : 'text-muted-foreground hover:bg-primary/10 hover:text-foreground'
-                    }`}
+                    className={`flex items-center justify-between rounded-lg px-3 py-2 text-left font-medium transition-all ${activeId === item.id
+                      ? 'bg-cyan-brand/15 text-blue-deep font-bold border border-cyan-brand/30'
+                      : 'text-muted-foreground hover:bg-primary/10 hover:text-foreground'
+                      }`}
                   >
                     <span>{item.label}</span>
                     <ChevronRight className="size-3 shrink-0 opacity-60" />
@@ -96,20 +95,21 @@ export function PrivacyPolicy() {
             {/* Main Content Area */}
             <div className="border border-foreground/10 bg-primary/[0.05] rounded-[24px] p-6 md:p-10 shadow-[0_24px_82px_rgba(0,0,0,0.3)] backdrop-blur-md text-foreground font-sans text-sm md:text-base leading-[1.8]">
               <div className="mb-8 border-b border-foreground/10 pb-6">
-                <p className="text-xs font-mono text-muted-foreground/75 uppercase tracking-wider">
+                <p className="text-xs font-mono text-muted-foreground uppercase tracking-wider">
                   Effective Date: February 23, 2026 | Last Updated: February 23, 2026
                 </p>
-                <p className="text-xs font-mono text-cyan-brand mt-1 uppercase tracking-wider">
+                <p className="text-xs font-mono text-blue-deep mt-1 uppercase tracking-wider">
                   Version 1.0 — GDPR & CCPA Compliant
                 </p>
               </div>
 
               {/* Mobile Quick Navigation */}
               <div className="mb-8 rounded-xl border border-foreground/10 bg-primary/[0.05] p-4 lg:hidden">
-                <p className="font-mono text-xs font-bold uppercase text-cyan-brand mb-2 flex items-center gap-2">
+                <p className="font-mono text-xs font-bold uppercase text-blue-deep mb-2 flex items-center gap-2">
                   <List className="size-4" /> Quick Section Jump
                 </p>
                 <select
+                  aria-label="Jump to section"
                   value={activeId}
                   onChange={(e) => scrollToSection(e.target.value)}
                   className="w-full rounded-lg border border-foreground/10 bg-white px-3 py-2 text-xs font-medium text-foreground focus:outline-none focus:border-cyan-brand"
@@ -122,10 +122,10 @@ export function PrivacyPolicy() {
                 </select>
               </div>
 
-              <div className="space-y-8 text-muted-foreground/90">
+              <div className="space-y-8 text-muted-foreground">
                 <section className="space-y-3">
                   <p>
-                    TryAzog (&ldquo;we,&rdquo; &ldquo;our,&rdquo; or &ldquo;us&rdquo;) is committed to protecting your privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit <a href="https://www.tryazog.com" target="_blank" rel="noopener noreferrer" className="text-cyan-brand hover:underline font-semibold">https://www.tryazog.com</a> and use our AI services, including AI consultation, automation and analytics setup, personalized mentorship, business automation tools, AI app integrations, and other AI‑powered products and services (collectively, the &ldquo;Services&rdquo;).
+                    TryAzog (&ldquo;we,&rdquo; &ldquo;our,&rdquo; or &ldquo;us&rdquo;) is committed to protecting your privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit <a href="https://www.tryazog.com" target="_blank" rel="noopener noreferrer" className="text-blue-deep hover:underline font-semibold">https://www.tryazog.com</a> and use our AI services, including AI consultation, automation and analytics setup, personalized mentorship, business automation tools, AI app integrations, and other AI‑powered products and services (collectively, the &ldquo;Services&rdquo;).
                   </p>
                   <p>
                     Please read this policy carefully. By using our Website or Services, you agree to the practices described below. If you do not agree, please discontinue use immediately.
@@ -145,7 +145,7 @@ export function PrivacyPolicy() {
 
                 <section id="section-1" className="space-y-4 scroll-mt-28">
                   <h2 className="text-xl font-bold text-foreground tracking-tight">1. Information We Collect</h2>
-                  
+
                   <div className="space-y-3">
                     <h3 className="text-base font-bold text-foreground/90">1.1 Personal Information You Provide</h3>
                     <p>We collect information that you voluntarily provide when you interact with our Website or Services:</p>
@@ -183,7 +183,7 @@ export function PrivacyPolicy() {
                       <li>Outputs generated in response to your inputs</li>
                       <li>Usage patterns and feature preferences within AI tools</li>
                     </ul>
-                    <p className="text-xs text-muted-foreground/75 italic">
+                    <p className="text-xs text-muted-foreground italic">
                       We use this data to deliver, improve, and personalise our AI services. We do not use your specific prompts or outputs to train shared AI models without your explicit consent.
                     </p>
                   </div>
@@ -216,7 +216,7 @@ export function PrivacyPolicy() {
 
                 <section id="section-3" className="space-y-4 scroll-mt-28">
                   <h2 className="text-xl font-bold text-foreground tracking-tight">3. How We Use Your Information</h2>
-                  
+
                   <div className="space-y-3">
                     <h3 className="text-base font-bold text-foreground/90">3.1 Service Delivery</h3>
                     <ul className="list-disc pl-5 space-y-1.5">
@@ -273,7 +273,7 @@ export function PrivacyPolicy() {
                 <section id="section-5" className="space-y-4 scroll-mt-28">
                   <h2 className="text-xl font-bold text-foreground tracking-tight">5. Data Sharing and Third‑Party Services</h2>
                   <p>We do not sell your personal information. We may share your data with trusted third parties only as described below:</p>
-                  
+
                   <div className="space-y-3">
                     <h3 className="text-base font-bold text-foreground/90">5.1 Service Providers</h3>
                     <p>We engage third‑party vendors who process data on our behalf, including:</p>
@@ -314,7 +314,7 @@ export function PrivacyPolicy() {
                 <section id="section-6" className="space-y-4 scroll-mt-28">
                   <h2 className="text-xl font-bold text-foreground tracking-tight">6. Cookies and Tracking Technologies</h2>
                   <p>We use cookies and similar tracking technologies to enhance your experience on our Website. A cookie is a small text file stored on your device.</p>
-                  
+
                   <div className="space-y-3">
                     <h3 className="text-base font-bold text-foreground/90">6.1 Types of Cookies We Use</h3>
                     <ul className="list-disc pl-5 space-y-1.5">
@@ -376,7 +376,7 @@ export function PrivacyPolicy() {
 
                 <section id="section-8" className="space-y-4 scroll-mt-28">
                   <h2 className="text-xl font-bold text-foreground tracking-tight">8. Your Rights</h2>
-                  
+
                   <div className="space-y-3">
                     <h3 className="text-base font-bold text-foreground/90">8.1 Rights Under GDPR (EEA / UK Users)</h3>
                     <p>If you are located in the EEA or UK, you have the following rights:</p>
@@ -404,7 +404,7 @@ export function PrivacyPolicy() {
                   <div className="space-y-3 pt-2">
                     <h3 className="text-base font-bold text-foreground/90">8.3 How to Exercise Your Rights</h3>
                     <p>
-                      To exercise any of your rights, please email us at <a href="mailto:info@tryazog.com" className="text-cyan-brand hover:underline font-semibold">info@tryazog.com</a>. We will respond within 30 days.
+                      To exercise any of your rights, please email us at <a href="mailto:info@tryazog.com" className="text-blue-deep hover:underline font-semibold">info@tryazog.com</a>. We will respond within 30 days.
                     </p>
                   </div>
                 </section>
@@ -414,7 +414,7 @@ export function PrivacyPolicy() {
                 <section id="section-9" className="space-y-3 scroll-mt-28">
                   <h2 className="text-xl font-bold text-foreground tracking-tight">9. Children's Privacy</h2>
                   <p>
-                    Our Website and Services are not directed to individuals under the age of 13. We do not knowingly collect personal data from children. If you believe your child has provided us with personal information, please email us at <a href="mailto:info@tryazog.com" className="text-cyan-brand hover:underline font-semibold">info@tryazog.com</a> to have it deleted.
+                    Our Website and Services are not directed to individuals under the age of 13. We do not knowingly collect personal data from children. If you believe your child has provided us with personal information, please email us at <a href="mailto:info@tryazog.com" className="text-blue-deep hover:underline font-semibold">info@tryazog.com</a> to have it deleted.
                   </p>
                 </section>
 
@@ -443,8 +443,8 @@ export function PrivacyPolicy() {
                   <p>If you have any questions or concerns regarding this policy, please contact us:</p>
                   <div className="grid gap-1 font-sans text-sm">
                     <p><strong>Company:</strong> TryAzog</p>
-                    <p><strong>Website:</strong> <a href="https://www.tryazog.com" target="_blank" rel="noopener noreferrer" className="text-cyan-brand hover:underline font-semibold">https://www.tryazog.com</a></p>
-                    <p><strong>Email:</strong> <a href="mailto:info@tryazog.com" className="text-cyan-brand hover:underline font-semibold">info@tryazog.com</a></p>
+                    <p><strong>Website:</strong> <a href="https://www.tryazog.com" target="_blank" rel="noopener noreferrer" className="text-blue-deep hover:underline font-semibold">https://www.tryazog.com</a></p>
+                    <p><strong>Email:</strong> <a href="mailto:info@tryazog.com" className="text-blue-deep hover:underline font-semibold">info@tryazog.com</a></p>
                   </div>
                 </section>
               </div>

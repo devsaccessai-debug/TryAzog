@@ -83,7 +83,7 @@ function HelixCard({
           <h3 className="font-sans text-3xl font-extrabold headline-tight drop-shadow-sm sm:text-4xl">{industry.title}</h3>
           <motion.div style={{ opacity: detailOpacity }}>
             <p className="mt-2 max-w-sm text-sm font-medium leading-relaxed text-white/90">{industry.desc}</p>
-            <ArrowButton variant="light" size="sm" className="mt-4" onClick={onOpen}>
+            <ArrowButton variant="light" size="sm" className="mt-4" onClick={onOpen} aria-label={`Learn more about ${industry.title}`}>
               Learn More
             </ArrowButton>
           </motion.div>
@@ -174,9 +174,8 @@ export function Industries() {
               {industries.map((industry, i) => (
                 <span
                   key={industry.title}
-                  className={`h-1.5 rounded-full transition-all duration-500 ${
-                    i === active ? 'w-8 bg-white' : 'w-1.5 bg-white/35'
-                  }`}
+                  className={`h-1.5 rounded-full transition-all duration-500 ${i === active ? 'w-8 bg-white' : 'w-1.5 bg-white/35'
+                    }`}
                 />
               ))}
             </div>
