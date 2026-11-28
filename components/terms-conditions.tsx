@@ -61,7 +61,7 @@ export function TermsConditions() {
       <div className="mx-auto max-w-7xl">
         <Reveal>
           <div className="text-center mb-12">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-cyan-brand/10 border border-cyan-brand/20 px-3 py-1 text-[10px] font-bold text-cyan-brand uppercase tracking-wider mb-4 w-fit select-none">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-cyan-brand/10 border border-cyan-brand/20 px-3 py-1 text-[10px] font-bold text-blue-deep uppercase tracking-wider mb-4 w-fit select-none">
               Legal Agreement
             </span>
             <h1 className="font-sans text-4xl font-extrabold headline-tight text-foreground md:text-6xl mb-4">
@@ -75,7 +75,7 @@ export function TermsConditions() {
           <div className="grid gap-8 lg:grid-cols-[280px_1fr] items-start">
             {/* Sticky Table of Contents Sidebar */}
             <aside className="sticky top-28 hidden lg:block rounded-2xl border border-foreground/10 bg-white p-5 glass-panel">
-              <div className="flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-wider text-cyan-brand mb-4 pb-3 border-b border-foreground/10">
+              <div className="flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-wider text-blue-deep mb-4 pb-3 border-b border-foreground/10">
                 <List className="size-4" /> Table of Contents
               </div>
               <nav className="flex flex-col gap-1 text-xs max-h-[70vh] overflow-y-auto pr-1">
@@ -83,11 +83,10 @@ export function TermsConditions() {
                   <button
                     key={item.id}
                     onClick={() => scrollToSection(item.id)}
-                    className={`flex items-center justify-between rounded-lg px-3 py-2 text-left font-medium transition-all ${
-                      activeId === item.id
-                        ? 'bg-cyan-brand/15 text-cyan-brand font-bold border border-cyan-brand/30'
-                        : 'text-muted-foreground hover:bg-primary/10 hover:text-foreground'
-                    }`}
+                    className={`flex items-center justify-between rounded-lg px-3 py-2 text-left font-medium transition-all ${activeId === item.id
+                      ? 'bg-cyan-brand/15 text-blue-deep font-bold border border-cyan-brand/30'
+                      : 'text-muted-foreground hover:bg-primary/10 hover:text-foreground'
+                      }`}
                   >
                     <span>{item.label}</span>
                     <ChevronRight className="size-3 shrink-0 opacity-60" />
@@ -99,20 +98,21 @@ export function TermsConditions() {
             {/* Main Content Area */}
             <div className="border border-foreground/10 bg-primary/[0.05] rounded-[24px] p-6 md:p-10 shadow-[0_24px_82px_rgba(0,0,0,0.3)] backdrop-blur-md text-foreground font-sans text-sm md:text-base leading-[1.8]">
               <div className="mb-8 border-b border-foreground/10 pb-6">
-                <p className="text-xs font-mono text-muted-foreground/75 uppercase tracking-wider">
+                <p className="text-xs font-mono text-muted-foreground uppercase tracking-wider">
                   Last Updated: February 23, 2026
                 </p>
-                <p className="text-xs font-mono text-cyan-brand mt-1 uppercase tracking-wider">
+                <p className="text-xs font-mono text-blue-deep mt-1 uppercase tracking-wider">
                   Legally Binding Agreement
                 </p>
               </div>
 
               {/* Mobile Quick Navigation */}
               <div className="mb-8 rounded-xl border border-foreground/10 bg-primary/[0.05] p-4 lg:hidden">
-                <p className="font-mono text-xs font-bold uppercase text-cyan-brand mb-2 flex items-center gap-2">
+                <p className="font-mono text-xs font-bold uppercase text-blue-deep mb-2 flex items-center gap-2">
                   <List className="size-4" /> Quick Section Jump
                 </p>
                 <select
+                  aria-label="Jump to section"
                   value={activeId}
                   onChange={(e) => scrollToSection(e.target.value)}
                   className="w-full rounded-lg border border-foreground/10 bg-white px-3 py-2 text-xs font-medium text-foreground focus:outline-none focus:border-cyan-brand"
@@ -125,10 +125,10 @@ export function TermsConditions() {
                 </select>
               </div>
 
-              <div className="space-y-8 text-muted-foreground/90">
+              <div className="space-y-8 text-muted-foreground">
                 <section className="space-y-3">
                   <p>
-                    These Terms and Conditions (&ldquo;Terms&rdquo;) govern your access to and use of the website <a href="https://www.tryazog.com" target="_blank" rel="noopener noreferrer" className="text-cyan-brand hover:underline font-semibold">https://www.tryazog.com</a> and all associated services, including AI consultation, automation and analytics setup, personalized mentorship, business automation tools, AI app integrations, and any other AI‑powered products and services (collectively, the &ldquo;Services&rdquo;) provided by TryAzog (&ldquo;Company,&rdquo; &ldquo;we,&rdquo; &ldquo;us,&rdquo; or &ldquo;our&rdquo;).
+                    These Terms and Conditions (&ldquo;Terms&rdquo;) govern your access to and use of the website <a href="https://www.tryazog.com" target="_blank" rel="noopener noreferrer" className="text-blue-deep hover:underline font-semibold">https://www.tryazog.com</a> and all associated services, including AI consultation, automation and analytics setup, personalized mentorship, business automation tools, AI app integrations, and any other AI‑powered products and services (collectively, the &ldquo;Services&rdquo;) provided by TryAzog (&ldquo;Company,&rdquo; &ldquo;we,&rdquo; &ldquo;us,&rdquo; or &ldquo;our&rdquo;).
                   </p>
                   <p>
                     By accessing or using the Website or Services, you confirm that you have read, understood, and agree to be bound by these Terms and our Privacy Policy. If you do not agree, please do not use the Website or Services.
@@ -162,7 +162,7 @@ export function TermsConditions() {
 
                 <section id="section-2" className="space-y-4 scroll-mt-28">
                   <h2 className="text-xl font-bold text-foreground tracking-tight">2. Eligibility and User Responsibilities</h2>
-                  
+
                   <div className="space-y-3">
                     <h3 className="text-base font-bold text-foreground/90">2.1 Eligibility</h3>
                     <p>Our Services are intended for businesses, developers, and professional individuals seeking AI‑powered solutions. By using the Services, you represent that you meet these eligibility requirements.</p>
@@ -201,7 +201,7 @@ export function TermsConditions() {
                     <li>Provide accurate, current, and complete registration information</li>
                     <li>Maintain and promptly update your account information to keep it accurate</li>
                     <li>Keep your password secure and confidential</li>
-                    <li>Notify us immediately at <a href="mailto:info@tryazog.com" className="text-cyan-brand hover:underline font-semibold">info@tryazog.com</a> of any suspected unauthorised access</li>
+                    <li>Notify us immediately at <a href="mailto:info@tryazog.com" className="text-blue-deep hover:underline font-semibold">info@tryazog.com</a> of any suspected unauthorised access</li>
                     <li>Accept full responsibility for all activities that occur under your account</li>
                   </ul>
                   <p>We reserve the right to suspend or terminate accounts that violate these Terms, contain false information, or have been inactive for an extended period, with or without prior notice.</p>
@@ -211,7 +211,7 @@ export function TermsConditions() {
 
                 <section id="section-4" className="space-y-4 scroll-mt-28">
                   <h2 className="text-xl font-bold text-foreground tracking-tight">4. Intellectual Property Rights</h2>
-                  
+
                   <div className="space-y-3">
                     <h3 className="text-base font-bold text-foreground/90">4.1 Our Intellectual Property</h3>
                     <p>All content, features, and functionality on the Website — including but not limited to text, graphics, logos, icons, images, audio clips, AI models, software, source code, and the overall design and architecture of the Services — are the exclusive property of TryAzog or its licensors and are protected by applicable intellectual property laws worldwide.</p>
@@ -243,7 +243,7 @@ export function TermsConditions() {
 
                 <section id="section-5" className="space-y-4 scroll-mt-28">
                   <h2 className="text-xl font-bold text-foreground tracking-tight">5. AI Services — Specific Terms</h2>
-                  
+
                   <div className="space-y-3">
                     <h3 className="text-base font-bold text-foreground/90">5.1 Nature of AI Outputs</h3>
                     <p>Our AI‑powered tools generate outputs based on user inputs and machine learning models. You acknowledge that:</p>
@@ -265,7 +265,7 @@ export function TermsConditions() {
 
                 <section id="section-6" className="space-y-4 scroll-mt-28">
                   <h2 className="text-xl font-bold text-foreground tracking-tight">6. Payment, Subscription, and Refund Policy</h2>
-                  
+
                   <div className="space-y-3">
                     <h3 className="text-base font-bold text-foreground/90">6.1 Pricing and Payment</h3>
                     <p>Certain Services are offered on a paid basis. You agree to pay all applicable fees as described on the Website at the time of purchase, providing accurate and authorised billing information. All prices are in USD.</p>
@@ -278,7 +278,7 @@ export function TermsConditions() {
 
                   <div className="space-y-3 pt-2">
                     <h3 className="text-base font-bold text-foreground/90">6.3 Refund and Cancellation Policy</h3>
-                    <p>Refund requests must be submitted within 14 days of the original purchase date and are evaluated on a case-by-case basis. Custom development work, completed consultation sessions, or delivered deliverables are non‑refundable. Contact <a href="mailto:info@tryazog.com" className="text-cyan-brand hover:underline font-semibold">info@tryazog.com</a> to request a refund.</p>
+                    <p>Refund requests must be submitted within 14 days of the original purchase date and are evaluated on a case-by-case basis. Custom development work, completed consultation sessions, or delivered deliverables are non‑refundable. Contact <a href="mailto:info@tryazog.com" className="text-blue-deep hover:underline font-semibold">info@tryazog.com</a> to request a refund.</p>
                   </div>
                 </section>
 
@@ -293,7 +293,7 @@ export function TermsConditions() {
 
                 <section id="section-8" className="space-y-3 scroll-mt-28">
                   <h2 className="text-xl font-bold text-foreground tracking-tight">8. Disclaimer of Warranties</h2>
-                  <p className="text-xs font-mono uppercase tracking-wider text-muted-foreground/80">
+                  <p className="text-xs font-mono uppercase tracking-wider text-muted-foreground">
                     THE WEBSITE AND SERVICES ARE PROVIDED ON AN &ldquo;AS IS&rdquo; AND &ldquo;AS AVAILABLE&rdquo; BASIS WITHOUT ANY WARRANTIES OF ANY KIND, EITHER EXPRESS OR IMPLIED. TO THE FULLEST EXTENT PERMITTED BY LAW, TRYAZOG EXPRESSLY DISCLAIMS ALL WARRANTIES, INCLUDING IMPLIED WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND NON‑INFRINGEMENT.
                   </p>
                 </section>
@@ -302,7 +302,7 @@ export function TermsConditions() {
 
                 <section id="section-9" className="space-y-3 scroll-mt-28">
                   <h2 className="text-xl font-bold text-foreground tracking-tight">9. Limitation of Liability</h2>
-                  <p className="text-xs font-mono uppercase tracking-wider text-muted-foreground/80">
+                  <p className="text-xs font-mono uppercase tracking-wider text-muted-foreground">
                     TO THE MAXIMUM EXTENT PERMITTED BY LAW, TRYAZOG AND ITS DIRECTORS, EMPLOYEES, OR AGENTS SHALL NOT BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, OR PUNITIVE DAMAGES, OR LOSS OF PROFITS, REVENUE, OR DATA. OUR TOTAL CUMULATIVE LIABILITY FOR ALL CLAIMS SHALL NOT EXCEED THE GREATER OF: (A) THE TOTAL AMOUNT PAID BY YOU TO TRYAZOG IN THE TWELVE (12) MONTHS PRECEDING THE CLAIM, OR (B) $100 USD.
                   </p>
                 </section>
@@ -321,7 +321,7 @@ export function TermsConditions() {
                 <section id="section-11" className="space-y-3 scroll-mt-28">
                   <h2 className="text-xl font-bold text-foreground tracking-tight">11. Termination</h2>
                   <p>
-                    We reserve the right to suspend or terminate your access to the Website or Services at any time, for any reason (including violation of these Terms), with or without notice. You may delete your account by contacting <a href="mailto:info@tryazog.com" className="text-cyan-brand hover:underline font-semibold">info@tryazog.com</a>.
+                    We reserve the right to suspend or terminate your access to the Website or Services at any time, for any reason (including violation of these Terms), with or without notice. You may delete your account by contacting <a href="mailto:info@tryazog.com" className="text-blue-deep hover:underline font-semibold">info@tryazog.com</a>.
                   </p>
                 </section>
 
@@ -329,7 +329,7 @@ export function TermsConditions() {
 
                 <section id="section-12" className="space-y-4 scroll-mt-28">
                   <h2 className="text-xl font-bold text-foreground tracking-tight">12. Governing Law and Dispute Resolution</h2>
-                  
+
                   <div className="space-y-3">
                     <h3 className="text-base font-bold text-foreground/90">12.1 Governing Law</h3>
                     <p>These Terms and any disputes arising out of them shall be governed by and construed in accordance with the laws of the Commonwealth of Pennsylvania, United States, without regard to conflict of law provisions.</p>
@@ -337,7 +337,7 @@ export function TermsConditions() {
 
                   <div className="space-y-3 pt-2">
                     <h3 className="text-base font-bold text-foreground/90">12.2 Dispute Resolution</h3>
-                    <p>In the event of a dispute, both parties agree to first attempt informal resolution by contacting <a href="mailto:info@tryazog.com" className="text-cyan-brand hover:underline font-semibold">info@tryazog.com</a>. If unresolved after 30 days, we agree to pursue mediation before submitting to the exclusive jurisdiction of the state and federal courts located in Philadelphia, Pennsylvania.</p>
+                    <p>In the event of a dispute, both parties agree to first attempt informal resolution by contacting <a href="mailto:info@tryazog.com" className="text-blue-deep hover:underline font-semibold">info@tryazog.com</a>. If unresolved after 30 days, we agree to pursue mediation before submitting to the exclusive jurisdiction of the state and federal courts located in Philadelphia, Pennsylvania.</p>
                   </div>
 
                   <div className="space-y-3 pt-2">
@@ -371,9 +371,9 @@ export function TermsConditions() {
                   <p>For any questions or legal inquiries regarding these Terms, please contact us:</p>
                   <div className="grid gap-1 font-sans text-sm">
                     <p><strong>Company:</strong> TryAzog</p>
-                    <p><strong>Website:</strong> <a href="https://www.tryazog.com" target="_blank" rel="noopener noreferrer" className="text-cyan-brand hover:underline font-semibold">https://www.tryazog.com</a></p>
-                    <p><strong>Legal Inquiries:</strong> <a href="mailto:info@tryazog.com" className="text-cyan-brand hover:underline font-semibold">info@tryazog.com</a></p>
-                    <p><strong>Support:</strong> <a href="mailto:info@tryazog.com" className="text-cyan-brand hover:underline font-semibold">info@tryazog.com</a></p>
+                    <p><strong>Website:</strong> <a href="https://www.tryazog.com" target="_blank" rel="noopener noreferrer" className="text-blue-deep hover:underline font-semibold">https://www.tryazog.com</a></p>
+                    <p><strong>Legal Inquiries:</strong> <a href="mailto:info@tryazog.com" className="text-blue-deep hover:underline font-semibold">info@tryazog.com</a></p>
+                    <p><strong>Support:</strong> <a href="mailto:info@tryazog.com" className="text-blue-deep hover:underline font-semibold">info@tryazog.com</a></p>
                   </div>
                 </section>
               </div>

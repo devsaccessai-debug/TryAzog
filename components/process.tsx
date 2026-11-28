@@ -85,7 +85,7 @@ export function Process() {
                   exit={{ opacity: 0, y: -20 }}
                   transition={{ duration: 0.4, ease }}
                 >
-                  <p className="font-mono text-sm font-bold text-primary md:hidden">{step.num}</p>
+                  <p className="font-mono text-sm font-bold text-blue-deep md:hidden">{step.num}</p>
                   <h3 className="font-sans text-5xl font-extrabold headline-tight text-foreground md:text-7xl">
                     {step.title}
                   </h3>
@@ -93,7 +93,7 @@ export function Process() {
                     {step.desc}
                   </p>
                   <p className="mt-4 inline-flex max-w-md items-start gap-2 rounded-2xl border border-primary/15 bg-primary/[0.05] px-4 py-2.5 text-sm font-semibold text-foreground">
-                    <span className="shrink-0 font-bold text-primary">You get:</span>
+                    <span className="shrink-0 font-bold text-blue-deep">You get:</span>
                     {step.youGet}
                   </p>
                 </motion.div>

@@ -38,9 +38,8 @@ export function WhereToStart() {
             <article
               key={option.name}
               data-option
-              className={`card-soft relative flex flex-col rounded-[1.75rem] p-6 ${
-                option.tag ? 'ring-2 ring-primary/40' : ''
-              }`}
+              className={`card-soft relative flex flex-col rounded-[1.75rem] p-6 ${option.tag ? 'ring-2 ring-primary/40' : ''
+                }`}
             >
               {option.tag && (
                 <span className="absolute -top-3 left-6 rounded-full bg-primary px-3 py-1 text-[10px] font-bold uppercase tracking-[0.12em] text-white shadow-[0_8px_20px_-8px_rgba(22,103,242,0.8)]">
@@ -136,7 +135,7 @@ export function WhyTryAzog() {
               {comparisonRows.map((row) => (
                 <li key={row.label} className="rounded-[1.25rem] bg-white p-4 text-foreground">
                   <p className="font-sans text-sm font-extrabold">{row.label}</p>
-                  <dl className="mt-3 grid grid-cols-2 gap-2">
+                  <div className="mt-3 grid grid-cols-2 gap-2">
                     {comparisonColumnsShort.map((col, i) => (
                       <div
                         key={col}
@@ -144,14 +143,14 @@ export function WhyTryAzog() {
                       >
                         <MarkIcon mark={row.cells[i]} />
                         <div className="min-w-0">
-                          <dt className={`truncate text-[11px] font-bold ${i === 0 ? 'text-primary' : 'text-foreground'}`}>{col}</dt>
-                          <dd className="text-[10px] font-semibold text-muted-foreground">
+                          <p className={`truncate text-[11px] font-bold ${i === 0 ? 'text-blue-deep' : 'text-foreground'}`}>{col}</p>
+                          <p className="text-[10px] font-semibold text-muted-foreground">
                             {row.notes?.[i] ?? { yes: 'Yes', no: 'No', partial: 'Partly' }[row.cells[i]]}
-                          </dd>
+                          </p>
                         </div>
                       </div>
                     ))}
-                  </dl>
+                  </div>
                 </li>
               ))}
             </ul>
@@ -166,9 +165,8 @@ export function WhyTryAzog() {
                       <th
                         key={col}
                         scope="col"
-                        className={`p-4 text-center font-sans text-sm font-extrabold md:p-5 ${
-                          i === 0 ? 'bg-primary/[0.06] text-primary' : 'text-foreground'
-                        }`}
+                        className={`p-4 text-center font-sans text-sm font-extrabold md:p-5 ${i === 0 ? 'bg-primary/[0.06] text-primary' : 'text-foreground'
+                          }`}
                       >
                         {col}
                       </th>

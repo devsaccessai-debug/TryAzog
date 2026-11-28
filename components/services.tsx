@@ -167,7 +167,7 @@ function ServiceBody({ service, onLearnMore }: { service: ServiceItem; onLearnMo
         ))}
       </div>
 
-      <ArrowButton size="sm" className="mt-6" onClick={onLearnMore}>
+      <ArrowButton size="sm" className="mt-6" onClick={onLearnMore} aria-label={`Learn more about ${service.title}`}>
         Learn More
       </ArrowButton>
     </>
@@ -203,9 +203,8 @@ export function Services() {
                   key={service.num}
                   onMouseEnter={() => setActive(i)}
                   onClick={() => setActive(i)}
-                  className={`relative min-w-[68px] overflow-hidden rounded-[1.75rem] transition-[flex-grow,background-color] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                    isActive ? 'flex-[14_1_0%] bg-white text-foreground' : 'flex-[1_1_0%] cursor-pointer bg-white/10 hover:bg-white/20'
-                  }`}
+                  className={`relative min-w-[68px] overflow-hidden rounded-[1.75rem] transition-[flex-grow,background-color] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${isActive ? 'flex-[14_1_0%] bg-white text-foreground' : 'flex-[1_1_0%] cursor-pointer bg-white/10 hover:bg-white/20'
+                    }`}
                 >
                   {/* Collapsed label */}
                   <button
@@ -213,9 +212,8 @@ export function Services() {
                     aria-expanded={isActive}
                     aria-label={service.title}
                     onFocus={() => setActive(i)}
-                    className={`absolute inset-0 flex w-[68px] flex-col items-center justify-between py-6 transition-opacity duration-300 ${
-                      isActive ? 'pointer-events-none opacity-0' : 'opacity-100'
-                    }`}
+                    className={`absolute inset-0 flex w-[68px] flex-col items-center justify-between py-6 transition-opacity duration-300 ${isActive ? 'pointer-events-none opacity-0' : 'opacity-100'
+                      }`}
                   >
                     <span className="font-mono text-xs font-bold text-white/60">{`// 0${service.num}`}</span>
                     <span className="vertical-label whitespace-nowrap text-lg font-bold headline-tight text-white">
@@ -225,10 +223,10 @@ export function Services() {
 
                   {/* Expanded content (fixed width so text doesn't reflow while the panel grows) */}
                   <div
-                    className={`absolute inset-y-0 left-0 flex w-[620px] flex-col p-9 transition-opacity duration-500 ${
-                      isActive ? 'opacity-100 delay-200' : 'pointer-events-none opacity-0'
-                    }`}
+                    className={`absolute inset-y-0 left-0 flex w-[620px] flex-col p-9 transition-opacity duration-500 ${isActive ? 'opacity-100 delay-200' : 'pointer-events-none opacity-0'
+                      }`}
                     aria-hidden={!isActive}
+                    inert={!isActive}
                   >
                     <div className="flex items-start justify-between gap-6">
                       <h3 className="font-sans text-4xl font-extrabold leading-[1.05] headline-tight">
@@ -253,9 +251,8 @@ export function Services() {
                 <div
                   key={service.num}
                   data-card
-                  className={`overflow-hidden rounded-3xl transition-colors duration-500 ${
-                    isActive ? 'bg-white text-foreground' : 'bg-white/10 text-white'
-                  }`}
+                  className={`overflow-hidden rounded-3xl transition-colors duration-500 ${isActive ? 'bg-white text-foreground' : 'bg-white/10 text-white'
+                    }`}
                 >
                   <button
                     type="button"
@@ -273,11 +270,10 @@ export function Services() {
                     />
                   </button>
                   <div
-                    className={`grid transition-[grid-template-rows] duration-500 ease-out ${
-                      isActive ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'
-                    }`}
+                    className={`grid transition-[grid-template-rows] duration-500 ease-out ${isActive ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'
+                      }`}
                   >
-                    <div className="overflow-hidden">
+                    <div className="overflow-hidden" inert={!isActive} aria-hidden={!isActive}>
                       <div className="px-5 pb-6">
                         <ServiceBody service={service} onLearnMore={() => openServiceDetail(service)} />
                       </div>

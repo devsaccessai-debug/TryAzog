@@ -211,14 +211,14 @@ const tones = {
   },
   white: {
     card: 'bg-white border border-foreground/10',
-    num: 'text-primary',
+    num: 'text-blue-deep',
     title: 'text-foreground',
     desc: 'text-muted-foreground',
     visual: 'bg-tint/60 border-primary/10',
   },
   tint: {
     card: 'bg-[#dbe9ff] border border-primary/10',
-    num: 'text-primary',
+    num: 'text-blue-deep',
     title: 'text-foreground',
     desc: 'text-muted-foreground',
     visual: 'bg-white border-primary/10',
@@ -248,7 +248,7 @@ function StackCard({
       >
         <div className="min-w-0">
           <p className={`font-mono text-sm font-bold ${tone.num}`}>
-            0{index + 1} <span className="opacity-50">/ 0{total}</span>
+            0{index + 1} <span className="opacity-85">/ 0{total}</span>
           </p>
           <h3 className={`mt-4 font-sans text-[2rem] font-extrabold leading-[1.02] headline-tight sm:text-4xl lg:text-6xl ${tone.title}`}>
             {pillar.title}
