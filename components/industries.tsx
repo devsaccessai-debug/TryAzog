@@ -72,7 +72,7 @@ function HelixCard({
       style={{ transform, opacity, filter, zIndex, pointerEvents, width: size.width, height: size.height }}
       className="absolute left-1/2 top-1/2 overflow-hidden rounded-[1.75rem] border border-white/25 bg-[#0b3fc4] shadow-[0_40px_80px_-30px_rgba(4,20,80,0.75)] [backface-visibility:hidden]"
     >
-      <img src={industry.image} alt={industry.alt} decoding="async" fetchPriority="low" className="absolute inset-0 h-full w-full object-cover" />
+      <img src={industry.image} alt={industry.alt} loading="lazy" decoding="async" fetchPriority="low" className="absolute inset-0 h-full w-full object-cover" />
       <div className="absolute inset-0 bg-gradient-to-t from-[#0a3ab8] via-[#0d4fd8]/55 to-[#1667f2]/10" />
 
       <div className="relative flex h-full flex-col justify-between p-5 text-white sm:p-7">

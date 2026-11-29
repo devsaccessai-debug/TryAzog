@@ -18,9 +18,10 @@ export function HeroScene({ className }: { className?: string }) {
     if (!host) return
     if (!window.matchMedia('(min-width: 1100px)').matches) return
     let disposed = false
-    let cleanup = () => {}
+    let cleanup = () => { }
 
-    Promise.all([import('three'), import('three/examples/jsm/environments/RoomEnvironment.js')]).then(
+    // Load the 3D library only once the page is idle so it never competes with first paint / LCP
+    const start = () => Promise.all([import('three'), import('three/examples/jsm/environments/RoomEnvironment.js')]).then(
       ([THREE, { RoomEnvironment }]) => {
         if (disposed) return
         const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -179,7 +180,7 @@ export function HeroScene({ className }: { className?: string }) {
           document.removeEventListener('visibilitychange', onVisibility)
           items.forEach(({ mesh }) => {
             mesh.geometry.dispose()
-            ;(mesh.material as { dispose: () => void }).dispose()
+              ; (mesh.material as { dispose: () => void }).dispose()
           })
           envTexture.dispose()
           pmrem.dispose()
@@ -189,8 +190,23 @@ export function HeroScene({ className }: { className?: string }) {
       }
     )
 
+    let idleHandle = 0
+    let timeoutHandle = 0
+    const schedule = () => {
+      if (typeof window.requestIdleCallback === 'function') {
+        idleHandle = window.requestIdleCallback(() => void start(), { timeout: 4000 })
+      } else {
+        timeoutHandle = window.setTimeout(() => void start(), 2000)
+      }
+    }
+    if (document.readyState === 'complete') schedule()
+    else window.addEventListener('load', schedule, { once: true })
+
     return () => {
       disposed = true
+      window.removeEventListener('load', schedule)
+      if (idleHandle) window.cancelIdleCallback(idleHandle)
+      if (timeoutHandle) window.clearTimeout(timeoutHandle)
       cleanup()
     }
   }, [])
