@@ -92,9 +92,8 @@ export function Testimonials() {
                       className="group flex h-8 min-w-6 items-center justify-center cursor-pointer"
                     >
                       <span
-                        className={`block h-1.5 rounded-full transition-all duration-500 ${
-                          i === index ? 'w-7 bg-primary' : 'w-1.5 bg-foreground/20 group-hover:bg-foreground/40'
-                        }`}
+                        className={`block h-1.5 rounded-full transition-all duration-500 ${i === index ? 'w-7 bg-primary' : 'w-1.5 bg-foreground/20 group-hover:bg-foreground/40'
+                          }`}
                       />
                     </button>
                   ))}
@@ -133,6 +132,8 @@ export function Testimonials() {
                       <img
                         src={review.logo}
                         alt={review.company}
+                        loading="lazy"
+                        decoding="async"
                         className="size-11 rounded-xl border border-foreground/10 object-cover"
                       />
                       <div>

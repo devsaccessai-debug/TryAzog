@@ -42,7 +42,11 @@ export function Team() {
           <article data-team-card className="order-2 card-soft overflow-hidden rounded-[2rem] p-3 lg:order-2">
             <div className="group relative h-[340px] overflow-hidden rounded-[1.5rem] bg-tint md:h-[400px]">
               <img
-                src="/mustafa-shoukat.png"
+                src="/mustafa-shoukat.webp"
+                width={400}
+                height={400}
+                loading="lazy"
+                decoding="async"
                 alt="Mustafa Shoukat"
                 className="absolute inset-0 h-full w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.03]"
               />
@@ -74,7 +78,11 @@ export function Team() {
           <article data-team-card className="order-1 card-soft overflow-hidden rounded-[2rem] p-3 lg:order-1">
             <div className="group relative h-[340px] overflow-hidden rounded-[1.5rem] bg-tint md:h-[400px]">
               <img
-                src="/maurice-cornelius.png"
+                src="/maurice-cornelius.webp"
+                width={765}
+                height={914}
+                loading="lazy"
+                decoding="async"
                 alt="Maurice Cornelius"
                 className="absolute inset-0 h-full w-full object-cover object-[center_20%] transition-transform duration-700 ease-out group-hover:scale-[1.03]"
               />
