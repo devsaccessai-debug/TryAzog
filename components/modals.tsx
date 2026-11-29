@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useState, useEffect } from 'react'
+import React, { useState, useEffect, useRef } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { X, Check, Calendar, AlertCircle, Loader2 } from 'lucide-react'
 import { useModals } from '@/lib/modal-context'
@@ -108,7 +108,63 @@ export function ModalManager() {
     }
   }, [activeModal])
 
+  // Dialog behaviour: Escape closes, Tab stays inside, focus returns to the opener on close
+  const overlayRef = useRef<HTMLDivElement>(null)
+  const closeModalRef = useRef(closeModal)
+  closeModalRef.current = closeModal
+  useEffect(() => {
+    if (!activeModal) return
+    const opener = document.activeElement as HTMLElement | null
+    const overlay = overlayRef.current
+    overlay?.focus({ preventScroll: true })
+    const FOCUSABLE =
+      'a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])'
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        e.preventDefault()
+        closeModalRef.current()
+        return
+      }
+      if (e.key !== 'Tab' || !overlay) return
+      const items = Array.from(overlay.querySelectorAll<HTMLElement>(FOCUSABLE)).filter(
+        (el) => el.getClientRects().length > 0,
+      )
+      if (items.length === 0) {
+        e.preventDefault()
+        return
+      }
+      const first = items[0]
+      const last = items[items.length - 1]
+      const active = document.activeElement as HTMLElement | null
+      if (!active || !overlay.contains(active) || active === overlay) {
+        e.preventDefault()
+          ; (e.shiftKey ? last : first).focus()
+      } else if (e.shiftKey && active === first) {
+        e.preventDefault()
+        last.focus()
+      } else if (!e.shiftKey && active === last) {
+        e.preventDefault()
+        first.focus()
+      }
+    }
+    document.addEventListener('keydown', onKeyDown)
+    return () => {
+      document.removeEventListener('keydown', onKeyDown)
+      if (opener && document.contains(opener)) opener.focus({ preventScroll: true })
+    }
+  }, [activeModal])
+
   if (!activeModal) return null
+
+
+  const dialogLabel =
+    activeModal === 'start-project'
+      ? 'Start a project'
+      : activeModal === 'strategy-call'
+        ? 'Book a strategy call'
+        : activeModal === 'service-detail'
+          ? (selectedService?.title ?? 'Service details')
+          : (selectedIndustry?.title ?? 'Industry details')
 
   const selectedSlot = CALL_SLOTS.find((slot) => slotKey(slot) === formData.time) ?? CALL_SLOTS[0]
 
@@ -215,8 +271,13 @@ export function ModalManager() {
   return (
     <AnimatePresence>
       <div
+        ref={overlayRef}
+        role="dialog"
+        aria-modal="true"
+        aria-label={dialogLabel}
+        tabIndex={-1}
         data-lenis-prevent
-        className="fixed inset-0 z-50 flex overflow-y-auto overscroll-contain bg-[#0b1a33]/45 p-3 backdrop-blur-md sm:p-6"
+        className="fixed inset-0 z-50 flex overflow-y-auto overscroll-contain bg-[#0b1a33]/45 p-3 outline-none backdrop-blur-md sm:p-6"
         onClick={handleBackdropClick}
       >
         {/* START A PROJECT MODAL */}
@@ -281,11 +342,10 @@ export function ModalManager() {
                           if (touched.name) setErrors((prev) => ({ ...prev, name: validateName(val) }))
                         }}
                         onBlur={() => handleBlur('name')}
-                        className={`${inputBaseClass} ${
-                          errors.name
-                            ? 'border-red-500/80 focus:border-red-500'
-                            : 'border-foreground/10 focus:border-primary/60'
-                        }`}
+                        className={`${inputBaseClass} ${errors.name
+                          ? 'border-red-500/80 focus:border-red-500'
+                          : 'border-foreground/10 focus:border-primary/60'
+                          }`}
                       />
                       {errors.name && (
                         <span className="flex items-center gap-1 text-[11px] text-red-600">
@@ -310,11 +370,10 @@ export function ModalManager() {
                           if (touched.email) setErrors((prev) => ({ ...prev, email: validateEmail(val) }))
                         }}
                         onBlur={() => handleBlur('email')}
-                        className={`${inputBaseClass} ${
-                          errors.email
-                            ? 'border-red-500/80 focus:border-red-500'
-                            : 'border-foreground/10 focus:border-primary/60'
-                        }`}
+                        className={`${inputBaseClass} ${errors.email
+                          ? 'border-red-500/80 focus:border-red-500'
+                          : 'border-foreground/10 focus:border-primary/60'
+                          }`}
                       />
                       {errors.email && (
                         <span className="flex items-center gap-1 text-[11px] text-red-600">
@@ -393,11 +452,10 @@ export function ModalManager() {
                         if (touched.message) setErrors((prev) => ({ ...prev, message: validateMessage(val) }))
                       }}
                       onBlur={() => handleBlur('message')}
-                      className={`${inputBaseClass} resize-none leading-relaxed ${
-                        errors.message
-                          ? 'border-red-500/80 focus:border-red-500'
-                          : 'border-foreground/10 focus:border-primary/60'
-                      }`}
+                      className={`${inputBaseClass} resize-none leading-relaxed ${errors.message
+                        ? 'border-red-500/80 focus:border-red-500'
+                        : 'border-foreground/10 focus:border-primary/60'
+                        }`}
                     />
                     {errors.message && (
                       <span className="flex items-center gap-1 text-[11px] text-red-600">
@@ -494,11 +552,10 @@ export function ModalManager() {
                           if (touched.name) setErrors((prev) => ({ ...prev, name: validateName(val) }))
                         }}
                         onBlur={() => handleBlur('name')}
-                        className={`${inputBaseClass} ${
-                          errors.name
-                            ? 'border-red-500/80 focus:border-red-500'
-                            : 'border-foreground/10 focus:border-primary/60'
-                        }`}
+                        className={`${inputBaseClass} ${errors.name
+                          ? 'border-red-500/80 focus:border-red-500'
+                          : 'border-foreground/10 focus:border-primary/60'
+                          }`}
                       />
                       {errors.name && (
                         <span className="flex items-center gap-1 text-[11px] text-red-600">
@@ -523,11 +580,10 @@ export function ModalManager() {
                           if (touched.email) setErrors((prev) => ({ ...prev, email: validateEmail(val) }))
                         }}
                         onBlur={() => handleBlur('email')}
-                        className={`${inputBaseClass} ${
-                          errors.email
-                            ? 'border-red-500/80 focus:border-red-500'
-                            : 'border-foreground/10 focus:border-primary/60'
-                        }`}
+                        className={`${inputBaseClass} ${errors.email
+                          ? 'border-red-500/80 focus:border-red-500'
+                          : 'border-foreground/10 focus:border-primary/60'
+                          }`}
                       />
                       {errors.email && (
                         <span className="flex items-center gap-1 text-[11px] text-red-600">
@@ -583,11 +639,10 @@ export function ModalManager() {
                           if (touched.date) setErrors((prev) => ({ ...prev, date: validateDate(val) }))
                         }}
                         onBlur={() => handleBlur('date')}
-                        className={`${inputBaseClass} min-w-0 bg-white text-foreground ${
-                          errors.date
-                            ? 'border-red-500/80 focus:border-red-500'
-                            : 'border-foreground/10 focus:border-primary/60'
-                        }`}
+                        className={`${inputBaseClass} min-w-0 bg-white text-foreground ${errors.date
+                          ? 'border-red-500/80 focus:border-red-500'
+                          : 'border-foreground/10 focus:border-primary/60'
+                          }`}
                       />
                       {errors.date && (
                         <span className="flex items-center gap-1 text-[11px] text-red-600">
